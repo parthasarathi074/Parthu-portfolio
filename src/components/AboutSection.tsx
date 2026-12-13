@@ -41,14 +41,11 @@ export function AboutSection() {
 
           <p>
             My technical toolkit includes{' '}
-            <span className="text-stark">Python</span>, <span className="text-stark">Java</span>,{' '}
-            <span className="text-stark">FastAPI</span>, <span className="text-stark">Docker</span>,{' '}
-            <span className="text-stark">SQL</span>,{' '}
-            <span className="text-stark">Scikit-learn</span>,{' '}
-            <span className="text-stark">Pandas</span>, and AI agent technologies such as{' '}
+            <span className="text-stark">Python</span>, <span className="text-stark">Docker</span>,{' '}
+            <span className="text-stark">SQL</span>, <span className="text-stark">Pandas</span>,{' '}
+            <span className="text-stark">NumPy</span>, and AI agent technologies such as{' '}
             <span className="text-stark">LangChain</span>,{' '}
-            <span className="text-stark">LangGraph</span>, <span className="text-stark">RAG</span>,
-            and <span className="text-stark">tool calling</span>.
+            <span className="text-stark">LangGraph</span>, and <span className="text-stark">RAG</span>.
           </p>
 
           <p>

@@ -152,27 +152,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: 'Python',
         description: 'Primary language for backend APIs, AI/ML pipelines, and multi-agent tooling.',
-        appliedIn: 'SentinelAgent, Movie Recommendations, FastAPI services'
-      },
-      {
-        name: 'Java',
-        description: 'Object-oriented systems programming and algorithmic engineering fundamentals.',
-        appliedIn: 'Core software engineering & backend problem solving'
-      },
-      {
-        name: 'FastAPI',
-        description: 'Asynchronous Python framework for typed REST APIs and ML model serving.',
-        appliedIn: 'AI inference backends and structured web APIs'
+        appliedIn: 'SentinelAgent, Movie Recommendations, and backend & AI/ML workflows'
       },
       {
         name: 'Docker',
         description: 'Containerized workflows for reproducible development and clean deployments.',
         appliedIn: 'Service isolation for Python, TypeScript, and PostgreSQL stacks'
-      },
-      {
-        name: 'REST APIs',
-        description: 'Clean HTTP interface design with validation and predictable error contracts.',
-        appliedIn: 'Full-stack analytical dashboards and agent services'
       },
       {
         name: 'Git & GitHub',
@@ -186,14 +171,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     label: 'AI / Machine Learning',
     skills: [
       {
-        name: 'Scikit-learn',
-        description: 'Classical machine learning pipelines, feature engineering, and validation.',
-        appliedIn: 'Predictive modeling and recommendation evaluation'
-      },
-      {
         name: 'Pandas',
         description: 'Structured tabular data manipulation, cleaning, and exploratory analysis.',
-        appliedIn: 'Large-scale dataset preprocessing'
+        appliedIn: 'Large-scale dataset analysis and preparation'
       },
       {
         name: 'NumPy',
@@ -204,16 +184,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         name: 'Model Training',
         description: 'Iterative model experimentation, tuning, and validation workflows.',
         appliedIn: 'Predictive analytics and personalized recommendations'
-      },
-      {
-        name: 'Preprocessing',
-        description: 'Data cleaning, normalization, encoding, and schema validation.',
-        appliedIn: 'Production-ready ML data ingestion'
-      },
-      {
-        name: 'Evaluation',
-        description: 'Structured accuracy metrics and diagnostic performance checks.',
-        appliedIn: 'Movie Recommendations evaluation benchmarks'
       }
     ]
   },
@@ -240,16 +210,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         name: 'RAG',
         description: 'Retrieval-Augmented Generation grounding responses in verified documents.',
         appliedIn: 'Knowledge-backed assistant workflows'
-      },
-      {
-        name: 'Tool Calling',
-        description: 'Typed function execution connecting LLMs to APIs and databases.',
-        appliedIn: 'Action-capable agent architectures'
-      },
-      {
-        name: 'Agent Evaluation',
-        description: 'Runtime observability, policy enforcement, and anomaly quarantine.',
-        appliedIn: 'SentinelAgent multi-agent security layer'
       }
     ]
   },
@@ -271,11 +231,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         name: 'Power BI',
         description: 'Interactive executive dashboards and KPI visual reporting.',
         appliedIn: 'Decision-support visual analytics'
-      },
-      {
-        name: 'Data Visualization',
-        description: 'Interactive visual storytelling for financial and environmental datasets.',
-        appliedIn: 'Stock Insight Engine and AquaPredict'
       }
     ]
   }
