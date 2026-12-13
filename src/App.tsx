@@ -1,9 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
+import { AboutSection } from './components/AboutSection';
+import { ContactSection } from './components/ContactSection';
+import { Navbar } from './components/Navbar';
+import { ProjectCard } from './components/ProjectCard';
+import { ProjectDetailsModal } from './components/ProjectDetailsModal';
+import { ProjectFilter, ProjectFilterValue } from './components/ProjectFilter';
+import { SkillsExplorer } from './components/SkillsExplorer';
 import { SpacecraftBackground } from './components/SpacecraftBackground';
-import { OWNER, PROJECTS, SKILL_CATEGORIES } from './data/portfolio';
+import { OWNER, PROJECTS, ProjectItem } from './data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,10 +23,37 @@ export default function App() {
   const [heroIgnition, setHeroIgnition] = useState(0);
   const [vaderVis, setVaderVis] = useState(1);
   const [logoReveal, setLogoReveal] = useState(0);
+  const [activeProjectFilter, setActiveProjectFilter] = useState<ProjectFilterValue>('all');
+  const [inspectedProject, setInspectedProject] = useState<ProjectItem | null>(null);
 
   const saberAudioRef = useRef<HTMLAudioElement | null>(null);
   const prevIgnitedRef = useRef(false);
   const pendingPlayRef = useRef(false);
+  const lastInspectTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const filteredProjects = useMemo(
+    () =>
+      activeProjectFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((project) => project.category === activeProjectFilter),
+    [activeProjectFilter]
+  );
+
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, [activeProjectFilter]);
+
+  const handleInspectProject = (project: ProjectItem, triggerEl: HTMLButtonElement) => {
+    lastInspectTriggerRef.current = triggerEl;
+    setInspectedProject(project);
+  };
+
+  const handleCloseModal = () => {
+    setInspectedProject(null);
+    requestAnimationFrame(() => {
+      lastInspectTriggerRef.current?.focus();
+    });
+  };
 
   useEffect(() => {
     const audio = new Audio('./audio/lightsaber-ignite.mp3');
@@ -123,21 +157,8 @@ export default function App() {
 
   return (
     <div className="bg-black text-stark min-h-screen relative overflow-x-hidden">
-      {/* Fixed Header (Clean, No SFX Button or Saber % HUD) */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-black/55 backdrop-blur-md border-b border-sith/20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <a href="#hero" className="font-display text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-white">
-            PARTHA<span className="text-sith">.VADER</span>
-          </a>
-          <nav className="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
-            <a href="#hero" className="text-xs font-display tracking-[0.18em] uppercase text-silver hover:text-white transition-colors">Hero</a>
-            <a href="#about" className="text-xs font-display tracking-[0.18em] uppercase text-silver hover:text-white transition-colors">About</a>
-            <a href="#projects" className="text-xs font-display tracking-[0.18em] uppercase text-silver hover:text-white transition-colors">Projects</a>
-            <a href="#skills" className="text-xs font-display tracking-[0.18em] uppercase text-silver hover:text-white transition-colors">Skills</a>
-            <a href="#contact" className="text-xs font-display tracking-[0.18em] uppercase text-silver hover:text-white transition-colors">Contact</a>
-          </nav>
-        </div>
-      </header>
+      {/* Fixed Header with Active Section & Mobile Menu */}
+      <Navbar />
 
       {/* Layer 2 & 3: Fixed Living Cinematic Backgrounds (Zero Animation Overlap) */}
       <div className="fixed inset-0 z-10 pointer-events-none overflow-hidden bg-black" aria-hidden="true">
@@ -208,7 +229,8 @@ export default function App() {
           <img
             src="./images/star-wars-logo-alpha.png"
             alt=""
-            className="w-[68vw] max-w-[460px] opacity-40"
+            draggable={false}
+            className="w-[68vw] max-w-[460px] opacity-40 drop-shadow-[0_0_32px_rgba(255,215,0,0.22)]"
             style={{ transform: `scale(${0.86 + logoReveal * 0.24})` }}
           />
         </div>
@@ -239,83 +261,41 @@ export default function App() {
           </div>
         </section>
 
-        <section id="about" className="min-h-[90vh] flex items-center">
-          <div className="max-w-2xl holo-panel rounded-2xl p-8 space-y-4">
-            <h2 className="font-cinematic text-3xl font-bold text-white">About Me</h2>
-            <p className="text-sm sm:text-base text-silver leading-relaxed">
-              I am {OWNER.name}, focused on software engineering, AI/ML, agentic AI security, and data-driven analytical platforms.
-            </p>
-          </div>
-        </section>
+        <AboutSection />
 
         <section id="projects" className="min-h-[160vh] flex items-center py-24">
           <div className="w-full space-y-8">
-            <h2 className="font-cinematic text-4xl font-bold text-white">Verified GitHub Projects</h2>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <header className="space-y-3">
+                <h2 className="font-cinematic text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white">
+                  Verified GitHub Projects
+                </h2>
+                <div className="saber-line w-40" aria-hidden="true" />
+              </header>
+              <ProjectFilter
+                activeFilter={activeProjectFilter}
+                onChange={setActiveProjectFilter}
+              />
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {PROJECTS.map((proj) => (
-                <article key={proj.id} className="holo-panel rounded-2xl p-6 space-y-3">
-                  <div className="text-xs font-display uppercase text-sith">{proj.categoryLabel}</div>
-                  <h3 className="font-cinematic text-2xl font-bold text-white">{proj.title}</h3>
-                  <p className="text-sm text-silver">{proj.summary}</p>
-                  <a href={proj.repoUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-sith hover:underline inline-flex items-center gap-1.5"><Github className="w-4 h-4" />GitHub</a>
-                </article>
+              {filteredProjects.map((proj) => (
+                <ProjectCard
+                  key={proj.id}
+                  project={proj}
+                  onInspect={handleInspectProject}
+                />
               ))}
             </div>
           </div>
         </section>
 
-        <section id="skills" className="py-24 space-y-8">
-          <h2 className="font-cinematic text-4xl font-bold text-white">Technical Skills</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {SKILL_CATEGORIES.flatMap((c) => c.skills).map((sk) => (
-              <div key={sk.name} className="holo-panel rounded-xl p-4">
-                <div className="font-display text-sm font-bold text-white">{sk.name}</div>
-                <div className="text-xs text-silver mt-1">{sk.description}</div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <SkillsExplorer />
 
-        <section id="contact" className="py-20 space-y-6">
-          <h2 className="font-cinematic text-3xl sm:text-4xl font-bold text-white">Contact</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <a
-              href={`mailto:${OWNER.email}`}
-              className="holo-panel rounded-2xl p-6 flex items-center justify-between gap-4 hover:border-sith transition-colors"
-            >
-              <div className="min-w-0">
-                <div className="text-[11px] font-display tracking-[0.22em] uppercase text-sith mb-1">Email</div>
-                <div className="text-sm font-semibold text-white truncate">{OWNER.email}</div>
-              </div>
-              <Mail className="w-5 h-5 text-sith shrink-0" />
-            </a>
-            <a
-              href={OWNER.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="holo-panel rounded-2xl p-6 flex items-center justify-between gap-4 hover:border-sith transition-colors"
-            >
-              <div className="min-w-0">
-                <div className="text-[11px] font-display tracking-[0.22em] uppercase text-sith mb-1">LinkedIn</div>
-                <div className="text-sm font-semibold text-white truncate">{OWNER.name}</div>
-              </div>
-              <Linkedin className="w-5 h-5 text-sith shrink-0" />
-            </a>
-            <a
-              href={OWNER.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="holo-panel rounded-2xl p-6 flex items-center justify-between gap-4 hover:border-sith transition-colors"
-            >
-              <div className="min-w-0">
-                <div className="text-[11px] font-display tracking-[0.22em] uppercase text-sith mb-1">GitHub</div>
-                <div className="text-sm font-semibold text-white truncate">github.com/parthasarathi074</div>
-              </div>
-              <Github className="w-5 h-5 text-sith shrink-0" />
-            </a>
-          </div>
-        </section>
+        <ContactSection />
       </main>
+
+      <ProjectDetailsModal project={inspectedProject} onClose={handleCloseModal} />
     </div>
   );
 }

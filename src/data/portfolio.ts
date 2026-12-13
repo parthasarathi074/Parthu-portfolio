@@ -6,8 +6,10 @@ export interface ProjectItem {
   repoUrl: string;
   liveUrl?: string;
   summary: string;
+  problem: string;
   features: string[];
   stack: string[];
+  methods: string[];
 }
 
 export interface SkillNode {
@@ -58,13 +60,20 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/parthasarathi074/sentinelagent',
     summary:
       'Runtime security layer for multi-agent systems featuring edge authentication, authorization, event logging, micro-batch detection, and policy-driven quarantine.',
+    problem:
+      'Multi-agent systems exchange autonomous requests and tool calls at runtime, creating a need for unified edge authentication, policy enforcement, observability, and automated isolation of misbehaving agents.',
     features: [
       'Edge authentication and authorization enforcement for multi-agent traffic',
       'Structured runtime event logging across agent interactions',
       'Micro-batch anomaly detection pipeline',
       'Policy-driven quarantine controls to isolate misbehaving agents'
     ],
-    stack: ['Python', 'TypeScript', 'Multi-Agent Systems', 'Policy Engine', 'Event Logging']
+    stack: ['Python', 'TypeScript', 'Multi-Agent Systems', 'Policy Engine', 'Event Logging'],
+    methods: [
+      'Edge access control and authorization checks',
+      'Structured runtime telemetry and event auditing',
+      'Micro-batch inspection and policy-driven quarantine'
+    ]
   },
   {
     id: 'aquapredict',
@@ -74,12 +83,19 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/parthasarathi074/aquapredict',
     summary:
       'Predictive analytics platform for water data that pairs TypeScript application logic and data visualization with PostgreSQL processing to model aquatic trends.',
+    problem:
+      'Analyzing environmental water datasets requires combining structured database processing with clear predictive workflows and visual exploration to surface aquatic trends.',
     features: [
       'TypeScript application architecture paired with PostgreSQL and PL/pgSQL processing',
       'Aquatic trend modeling workflows on structured water datasets',
       'Interactive data visualization views for monitoring environmental patterns'
     ],
-    stack: ['TypeScript', 'PostgreSQL', 'PL/pgSQL', 'Data Visualization', 'Predictive Modeling']
+    stack: ['TypeScript', 'PostgreSQL', 'PL/pgSQL', 'Data Visualization', 'Predictive Modeling'],
+    methods: [
+      'Relational data processing with PostgreSQL and PL/pgSQL',
+      'Structured predictive trend modeling on water datasets',
+      'Interactive visual reporting of environmental patterns'
+    ]
   },
   {
     id: 'stock-insight-engine',
@@ -89,12 +105,19 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/parthasarathi074/stock-insight-engine',
     summary:
       'TypeScript engine designed to visualize financial market data, evaluate market trends, and support investment decision-making.',
+    problem:
+      'Interpreting fast-moving market data requires a structured interface that transforms raw price signals into clear trend evaluations and visual insights.',
     features: [
       'Interactive financial market data visualization engine',
       'Trend evaluation workflows for tracking market behavior',
       'Decision-support interface built with TypeScript'
     ],
-    stack: ['TypeScript', 'Financial Analytics', 'Data Visualization', 'Trend Evaluation']
+    stack: ['TypeScript', 'Financial Analytics', 'Data Visualization', 'Trend Evaluation'],
+    methods: [
+      'Modular TypeScript data transformation and charting',
+      'Market trend evaluation and comparative visual analysis',
+      'Decision-support UI workflow design'
+    ]
   },
   {
     id: 'movie-recommendations',
@@ -105,12 +128,19 @@ export const PROJECTS: ProjectItem[] = [
       'https://github.com/parthasarathi074/-Movie-Recommendations-and-User-Preferences-Using-Big-Data',
     summary:
       'Recommendation engine analyzing user preferences and viewing patterns on large datasets to provide personalized suggestions with accuracy evaluation metrics.',
+    problem:
+      'Delivering relevant recommendations at scale requires processing large viewing-history datasets, modeling user preferences, and validating output quality with quantitative evaluation.',
     features: [
       'Analyzes user preferences and viewing patterns across large movie datasets',
       'Generates personalized movie recommendations',
       'Includes quantitative accuracy evaluation metrics in Jupyter Notebooks'
     ],
-    stack: ['Python', 'Jupyter Notebook', 'Recommendation Systems', 'Big Data', 'Evaluation Metrics']
+    stack: ['Python', 'Jupyter Notebook', 'Recommendation Systems', 'Big Data', 'Evaluation Metrics'],
+    methods: [
+      'Large-scale preference and viewing-pattern preprocessing',
+      'Collaborative and preference-driven recommendation modeling',
+      'Quantitative evaluation workflows in Jupyter Notebooks'
+    ]
   }
 ];
 
